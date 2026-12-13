@@ -1,5 +1,6 @@
 package ru.joutak.minigames.ui
 
+import io.papermc.paper.scoreboard.numbers.NumberFormat
 import org.bukkit.Bukkit
 import org.bukkit.GameMode
 import org.bukkit.ChatColor
@@ -94,6 +95,7 @@ object LobbyScoreboardManager {
             colorize(Messages.getString("ui.lobby.scoreboard.title") ?: "&bITMOcraft &fminiGAMES")
         )
         objective.displaySlot = DisplaySlot.SIDEBAR
+        objective.numberFormat(NumberFormat.blank())
 
         states[player.uniqueId] = BoardState(board, objective, previous)
         player.scoreboard = board
